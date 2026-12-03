@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"enum":["Return"],"fn":["to_string"],"struct":["AST","Meta","Node"],"trait":["Attrs","Processor"]};
+window.SIDEBAR_ITEMS = {"enum":["Return"],"fn":["to_string"],"struct":["AST","FlowFileOptions","Meta","Node"],"trait":["Attrs","Processor"]};

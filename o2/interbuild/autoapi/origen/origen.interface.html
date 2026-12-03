@@ -491,6 +491,12 @@ Undocumented.</p></li>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="origen.interface.BaseInterface.call_external_flow">
+<span class="sig-name descname"><span class="pre">call_external_flow</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bypass</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#origen.interface.BaseInterface.call_external_flow" title="Link to this definition">#</a></dt>
+<dd><p>Call an external SMT8 flow by its qualified dotted path without generating a child flow file.</p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="origen.interface.BaseInterface.declare_input_variable">
 <span class="sig-name descname"><span class="pre">declare_input_variable</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#origen.interface.BaseInterface.declare_input_variable" title="Link to this definition">#</a></dt>
 <dd><p>Declare the given flow variable, keeping the case of its name, as an input of the
@@ -553,9 +559,11 @@ Must be called at flow level, not within a condition or loop.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="origen.interface.BaseInterface.if_expr">
-<span class="sig-name descname"><span class="pre">if_expr</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">expression</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">_kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#origen.interface.BaseInterface.if_expr" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">if_expr</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">expression</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">whenever</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">_kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#origen.interface.BaseInterface.if_expr" title="Link to this definition">#</a></dt>
 <dd><p>Generates the content of the returned context manager only when the given tester
-expression is true</p>
+expression is true. With whenever=True it is given as Origen 1’s <cite>whenever</cite>, which the
+V93K SMT8 flow, formatted as Origen 1 does, lays out as Origen 1 lays out a <cite>whenever</cite>
+block, with its braces on their own lines.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -627,6 +635,21 @@ Flow options, e.g. if_enable, are applied to the whole loop.</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="origen.interface.BaseInterface.repeat_sub_flow">
+<span class="sig-name descname"><span class="pre">repeat_sub_flow</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#origen.interface.BaseInterface.repeat_sub_flow" title="Link to this definition">#</a></dt>
+<dd><p>Re-execute an already-declared sub-flow or flow-group instance in the same flow without
+emitting a duplicate child flow file or duplicate setup declaration.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="origen.interface.BaseInterface.repeat_test">
+<span class="sig-name descname"><span class="pre">repeat_test</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">test_obj</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allow_missing</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#origen.interface.BaseInterface.repeat_test" title="Link to this definition">#</a></dt>
+<dd><p>Re-execute an already-declared test suite in the current flow without emitting a
+duplicate suite declaration on testers with flow-scoped suite blocks (e.g. V93K SMT8).
+On other testers, executes the test normally.</p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="origen.interface.BaseInterface.resources">
 <span class="sig-name descname"><span class="pre">resources</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">keep_flows</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#origen.interface.BaseInterface.resources" title="Link to this definition">#</a></dt>
 <dd><p>Returns a context manager for a block of resources: the tests within it are defined in the
@@ -678,9 +701,9 @@ On other testers, keep_flows has no effect.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="origen.interface.BaseInterface.unless_expr">
-<span class="sig-name descname"><span class="pre">unless_expr</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">expression</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">_kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#origen.interface.BaseInterface.unless_expr" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">unless_expr</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">expression</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">whenever</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">_kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#origen.interface.BaseInterface.unless_expr" title="Link to this definition">#</a></dt>
 <dd><p>Generates the content of the returned context manager only when the given tester
-expression is false</p>
+expression is false, see if_expr() for whenever</p>
 </dd></dl>
 
 <dl class="py method">
@@ -739,6 +762,12 @@ expression is false</p>
 <dt class="sig sig-object py" id="origen.interface.BasicInterface.bin">
 <span class="sig-name descname"><span class="pre">bin</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">hard_bin</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">soft_bin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">softbin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">good</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">priority</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#origen.interface.BasicInterface.bin" title="Link to this definition">#</a></dt>
 <dd><p>Bin out</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="origen.interface.BasicInterface.call_external_flow">
+<span class="sig-name descname"><span class="pre">call_external_flow</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bypass</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#origen.interface.BasicInterface.call_external_flow" title="Link to this definition">#</a></dt>
+<dd><p>Call an external SMT8 flow by its qualified dotted path without generating a child flow file.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -804,9 +833,11 @@ Must be called at flow level, not within a condition or loop.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="origen.interface.BasicInterface.if_expr">
-<span class="sig-name descname"><span class="pre">if_expr</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">expression</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">_kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#origen.interface.BasicInterface.if_expr" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">if_expr</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">expression</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">whenever</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">_kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#origen.interface.BasicInterface.if_expr" title="Link to this definition">#</a></dt>
 <dd><p>Generates the content of the returned context manager only when the given tester
-expression is true</p>
+expression is true. With whenever=True it is given as Origen 1’s <cite>whenever</cite>, which the
+V93K SMT8 flow, formatted as Origen 1 does, lays out as Origen 1 lays out a <cite>whenever</cite>
+block, with its braces on their own lines.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -878,6 +909,21 @@ Flow options, e.g. if_enable, are applied to the whole loop.</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="origen.interface.BasicInterface.repeat_sub_flow">
+<span class="sig-name descname"><span class="pre">repeat_sub_flow</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#origen.interface.BasicInterface.repeat_sub_flow" title="Link to this definition">#</a></dt>
+<dd><p>Re-execute an already-declared sub-flow or flow-group instance in the same flow without
+emitting a duplicate child flow file or duplicate setup declaration.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="origen.interface.BasicInterface.repeat_test">
+<span class="sig-name descname"><span class="pre">repeat_test</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">test_obj</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allow_missing</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#origen.interface.BasicInterface.repeat_test" title="Link to this definition">#</a></dt>
+<dd><p>Re-execute an already-declared test suite in the current flow without emitting a
+duplicate suite declaration on testers with flow-scoped suite blocks (e.g. V93K SMT8).
+On other testers, executes the test normally.</p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="origen.interface.BasicInterface.resources">
 <span class="sig-name descname"><span class="pre">resources</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">keep_flows</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#origen.interface.BasicInterface.resources" title="Link to this definition">#</a></dt>
 <dd><p>Returns a context manager for a block of resources: the tests within it are defined in the
@@ -929,9 +975,9 @@ On other testers, keep_flows has no effect.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="origen.interface.BasicInterface.unless_expr">
-<span class="sig-name descname"><span class="pre">unless_expr</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">expression</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">_kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#origen.interface.BasicInterface.unless_expr" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">unless_expr</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">expression</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">whenever</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">_kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#origen.interface.BasicInterface.unless_expr" title="Link to this definition">#</a></dt>
 <dd><p>Generates the content of the returned context manager only when the given tester
-expression is false</p>
+expression is false, see if_expr() for whenever</p>
 </dd></dl>
 
 <dl class="py method">
@@ -1027,6 +1073,7 @@ expression is false</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#origen.interface.BaseInterface.add_test"><code class="docutils literal notranslate"><span class="pre">BaseInterface.add_test()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#origen.interface.BaseInterface.bad_die"><code class="docutils literal notranslate"><span class="pre">BaseInterface.bad_die()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#origen.interface.BaseInterface.bin"><code class="docutils literal notranslate"><span class="pre">BaseInterface.bin()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#origen.interface.BaseInterface.call_external_flow"><code class="docutils literal notranslate"><span class="pre">BaseInterface.call_external_flow()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#origen.interface.BaseInterface.declare_input_variable"><code class="docutils literal notranslate"><span class="pre">BaseInterface.declare_input_variable()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#origen.interface.BaseInterface.declare_local_flag"><code class="docutils literal notranslate"><span class="pre">BaseInterface.declare_local_flag()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#origen.interface.BaseInterface.declare_local_variable"><code class="docutils literal notranslate"><span class="pre">BaseInterface.declare_local_variable()</span></code></a></li>
@@ -1049,6 +1096,8 @@ expression is false</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#origen.interface.BaseInterface.options"><code class="docutils literal notranslate"><span class="pre">BaseInterface.options</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#origen.interface.BaseInterface.render"><code class="docutils literal notranslate"><span class="pre">BaseInterface.render()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#origen.interface.BaseInterface.render_str"><code class="docutils literal notranslate"><span class="pre">BaseInterface.render_str()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#origen.interface.BaseInterface.repeat_sub_flow"><code class="docutils literal notranslate"><span class="pre">BaseInterface.repeat_sub_flow()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#origen.interface.BaseInterface.repeat_test"><code class="docutils literal notranslate"><span class="pre">BaseInterface.repeat_test()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#origen.interface.BaseInterface.resources"><code class="docutils literal notranslate"><span class="pre">BaseInterface.resources()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#origen.interface.BaseInterface.resources_filename"><code class="docutils literal notranslate"><span class="pre">BaseInterface.resources_filename</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#origen.interface.BaseInterface.set_flag"><code class="docutils literal notranslate"><span class="pre">BaseInterface.set_flag()</span></code></a></li>
@@ -1071,6 +1120,7 @@ expression is false</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#origen.interface.BasicInterface.add_test"><code class="docutils literal notranslate"><span class="pre">BasicInterface.add_test()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#origen.interface.BasicInterface.bad_die"><code class="docutils literal notranslate"><span class="pre">BasicInterface.bad_die()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#origen.interface.BasicInterface.bin"><code class="docutils literal notranslate"><span class="pre">BasicInterface.bin()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#origen.interface.BasicInterface.call_external_flow"><code class="docutils literal notranslate"><span class="pre">BasicInterface.call_external_flow()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#origen.interface.BasicInterface.declare_input_variable"><code class="docutils literal notranslate"><span class="pre">BasicInterface.declare_input_variable()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#origen.interface.BasicInterface.declare_local_flag"><code class="docutils literal notranslate"><span class="pre">BasicInterface.declare_local_flag()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#origen.interface.BasicInterface.declare_local_variable"><code class="docutils literal notranslate"><span class="pre">BasicInterface.declare_local_variable()</span></code></a></li>
@@ -1093,6 +1143,8 @@ expression is false</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#origen.interface.BasicInterface.options"><code class="docutils literal notranslate"><span class="pre">BasicInterface.options</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#origen.interface.BasicInterface.render"><code class="docutils literal notranslate"><span class="pre">BasicInterface.render()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#origen.interface.BasicInterface.render_str"><code class="docutils literal notranslate"><span class="pre">BasicInterface.render_str()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#origen.interface.BasicInterface.repeat_sub_flow"><code class="docutils literal notranslate"><span class="pre">BasicInterface.repeat_sub_flow()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#origen.interface.BasicInterface.repeat_test"><code class="docutils literal notranslate"><span class="pre">BasicInterface.repeat_test()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#origen.interface.BasicInterface.resources"><code class="docutils literal notranslate"><span class="pre">BasicInterface.resources()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#origen.interface.BasicInterface.resources_filename"><code class="docutils literal notranslate"><span class="pre">BasicInterface.resources_filename</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#origen.interface.BasicInterface.set_flag"><code class="docutils literal notranslate"><span class="pre">BasicInterface.set_flag()</span></code></a></li>
