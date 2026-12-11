@@ -651,13 +651,26 @@ Like the other options, these take their defaults when they are not given.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="origen._origen_metal.prog_gen.set_ultraflex_options">
-<span class="sig-prename descclassname"><span class="pre">_origen._origen_metal.prog_gen.</span></span><span class="sig-name descname"><span class="pre">set_ultraflex_options</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">basic_flow_tables</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">blank_unnamed_tname</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#origen._origen_metal.prog_gen.set_ultraflex_options" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">_origen._origen_metal.prog_gen.</span></span><span class="sig-name descname"><span class="pre">set_ultraflex_options</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">basic_flow_tables</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">blank_unnamed_tname</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">global_spec_defaults</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sort_global_specs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">spec_values_as_given</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">enable_expressions</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">log_opcode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'logprint'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">quote_log_text</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#origen._origen_metal.prog_gen.set_ultraflex_options" title="Link to this definition">#</a></dt>
 <dd><p>Sets the UltraFLEX options. With basic_flow_tables=True, each flow is rendered as a Basic
 flow table, with its test instances on its flow lines and no separate test instance sheet,
 see Config::set_ultraflex_basic_flow_tables. With blank_unnamed_tname=None (the default),
 unnamed flow lines leave TName blank when basic_flow_tables=True and keep “_” in classic mode;
-pass True or False to override explicitly. Like the other options, omitted arguments take
-their defaults.</p>
+pass True or False to override explicitly. With global_spec_defaults=False, global spec
+sheets don’t start with the Vcl_default, Vch_default and Vph_default rows; with
+sort_global_specs=False, their rows keep the order in which they were defined; and with
+spec_values_as_given=True, global, AC and DC spec values are written as they were given,
+without an added “=”, see Config::set_ultraflex_global_spec_defaults,
+Config::set_ultraflex_sort_global_specs and Config::set_ultraflex_spec_values_as_given.
+With enable_expressions=True, a flow line’s Enable column is an expression, “A || B” for
+any of several enable words and “A &amp;&amp; B” within nested conditions, instead of a
+comma-separated list, see Config::set_ultraflex_enable_expressions. log_opcode is the
+opcode of a log message’s flow line, “logprint” (the default), “print” or “error-print”,
+and with quote_log_text=True its text is written in double quotes, see
+Config::set_ultraflex_log_opcode and Config::set_ultraflex_quote_log_text.</p>
+<p>Every call sets every option: an omitted argument takes its default, whatever an earlier
+call set, e.g. set_ultraflex_options(enable_expressions=True) also sets
+basic_flow_tables=False. Pass all of the options that the program uses in one call.</p>
 </dd></dl>
 
 <dl class="py function">

@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"struct":["Config","SMT7Config","SMT8Config"]};
+window.SIDEBAR_ITEMS = {"constant":["ULTRAFLEX_LOG_OPCODES"],"struct":["Config","SMT7Config","SMT8Config"]};

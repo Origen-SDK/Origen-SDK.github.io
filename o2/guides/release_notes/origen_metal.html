@@ -370,6 +370,7 @@
 
 
 
+
 </ul>
 </div>
 </nav></div>
@@ -432,6 +433,21 @@
                   
   <section id="origen-metal-release-notes">
 <h1>Origen Metal Release Notes<a class="headerlink" href="#origen-metal-release-notes" title="Link to this heading">#</a></h1>
+</section>
+<section id="origen-metal-1-14-2">
+<span id="release-origen-metal-1-14-2"></span><h1>Origen Metal 1.14.2<a class="headerlink" href="#origen-metal-1-14-2" title="Link to this heading">#</a></h1>
+<ul class="simple">
+<li><p><strong>Released:</strong> 2026-12-11</p></li>
+<li><p><strong>Author:</strong> Ronnie Lajaunie</p></li>
+<li><p><strong>Tag:</strong> <code class="docutils literal notranslate"><span class="pre">origen-metal-v1.14.2</span></code></p></li>
+</ul>
+<p>This release adds UltraFLEX options for writing global, AC and DC spec sheets and the Enable column and log messages of flow lines as hand-written IG-XL test programs do.</p>
+<ul class="simple">
+<li><p>New <code class="docutils literal notranslate"><span class="pre">set_ultraflex_options()</span></code> spec sheet options: with <code class="docutils literal notranslate"><span class="pre">global_spec_defaults=False</span></code> a global spec sheet doesn’t start with the <code class="docutils literal notranslate"><span class="pre">Vcl_default</span></code>, <code class="docutils literal notranslate"><span class="pre">Vch_default</span></code> and <code class="docutils literal notranslate"><span class="pre">Vph_default</span></code> rows, with <code class="docutils literal notranslate"><span class="pre">sort_global_specs=False</span></code> its rows keep the order in which they were defined, and with <code class="docutils literal notranslate"><span class="pre">spec_values_as_given=True</span></code> global, AC and DC spec values are written as they were given, e.g. <code class="docutils literal notranslate"><span class="pre">1.7</span></code>, rather than as a formula, <code class="docutils literal notranslate"><span class="pre">=1.7</span></code>. Their defaults leave the output unchanged. Rust: <code class="docutils literal notranslate"><span class="pre">Config::set_ultraflex_global_spec_defaults</span></code>, <code class="docutils literal notranslate"><span class="pre">Config::set_ultraflex_sort_global_specs</span></code>, <code class="docutils literal notranslate"><span class="pre">Config::set_ultraflex_spec_values_as_given</span></code>. Contributed by Ronnie Lajaunie in #271.</p></li>
+<li><p>New <code class="docutils literal notranslate"><span class="pre">set_ultraflex_options(enable_expressions=True)</span></code> writes a flow line’s Enable column as an expression: <code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">||</span> <span class="pre">B</span></code> for a condition on any of several enable words, and <code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">&amp;&amp;</span> <span class="pre">B</span></code> for a line within nested conditions, e.g. <code class="docutils literal notranslate"><span class="pre">(A</span> <span class="pre">||</span> <span class="pre">B)</span> <span class="pre">&amp;&amp;</span> <span class="pre">C</span></code>. By default both are still a comma-separated list, which IG-XL reads as any of the words, so a line within nested enable conditions runs when any of them is enabled rather than all of them; consider enabling this option. Rust: <code class="docutils literal notranslate"><span class="pre">Config::set_ultraflex_enable_expressions</span></code>. Contributed by Ronnie Lajaunie in #272.</p></li>
+<li><p>New <code class="docutils literal notranslate"><span class="pre">set_ultraflex_options(log_opcode=...,</span> <span class="pre">quote_log_text=...)</span></code> options: a log message’s flow line is written with the <code class="docutils literal notranslate"><span class="pre">logprint</span></code> (the default), <code class="docutils literal notranslate"><span class="pre">print</span></code> or <code class="docutils literal notranslate"><span class="pre">error-print</span></code> opcode, which differ when datalogging is disabled, and with <code class="docutils literal notranslate"><span class="pre">quote_log_text=True</span></code> its text is written in double quotes, e.g. <code class="docutils literal notranslate"><span class="pre">print</span> <span class="pre">&quot;Main</span> <span class="pre">flow&quot;</span></code>; a quoted message that contains a double quote is an error. Rust: <code class="docutils literal notranslate"><span class="pre">Config::set_ultraflex_log_opcode</span></code>, <code class="docutils literal notranslate"><span class="pre">Config::set_ultraflex_quote_log_text</span></code>, <code class="docutils literal notranslate"><span class="pre">ULTRAFLEX_LOG_OPCODES</span></code>. Contributed by Ronnie Lajaunie in #272.</p></li>
+</ul>
+<hr class="docutils" />
 </section>
 <section id="origen-metal-1-14-1">
 <span id="release-origen-metal-1-14-1"></span><h1>Origen Metal 1.14.1<a class="headerlink" href="#origen-metal-1-14-1" title="Link to this heading">#</a></h1>
@@ -831,6 +847,7 @@ Origen Metal release updates.</p>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">Origen Metal Release Notes</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#origen-metal-1-14-2">Origen Metal 1.14.2</a></li>
 <li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#origen-metal-1-14-1">Origen Metal 1.14.1</a></li>
 <li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#origen-metal-1-14-0">Origen Metal 1.14.0</a></li>
 <li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#origen-metal-1-13-0">Origen Metal 1.13.0</a></li>
