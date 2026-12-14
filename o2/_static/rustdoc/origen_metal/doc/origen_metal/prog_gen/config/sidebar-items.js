@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"constant":["ULTRAFLEX_LOG_OPCODES"],"struct":["Config","SMT7Config","SMT8Config"]};
+window.SIDEBAR_ITEMS = {"constant":["ULTRAFLEX_CLASSIC_FLOW_TABLE_VERSIONS","ULTRAFLEX_LOG_OPCODES"],"fn":["check_ultraflex_classic_flow_table_version","check_ultraflex_log_opcode"],"struct":["Config","SMT7Config","SMT8Config"]};

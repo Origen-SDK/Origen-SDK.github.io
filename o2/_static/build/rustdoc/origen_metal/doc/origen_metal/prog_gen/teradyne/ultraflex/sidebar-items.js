@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["render"]};
+window.SIDEBAR_ITEMS = {"constant":["OPCODE_LINE_COLUMNS"],"fn":["opcode_line_column","render"]};

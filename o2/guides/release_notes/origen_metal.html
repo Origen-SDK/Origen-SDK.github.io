@@ -371,6 +371,7 @@
 
 
 
+
 </ul>
 </div>
 </nav></div>
@@ -433,6 +434,24 @@
                   
   <section id="origen-metal-release-notes">
 <h1>Origen Metal Release Notes<a class="headerlink" href="#origen-metal-release-notes" title="Link to this heading">#</a></h1>
+</section>
+<section id="origen-metal-1-15-0">
+<span id="release-origen-metal-1-15-0"></span><h1>Origen Metal 1.15.0<a class="headerlink" href="#origen-metal-1-15-0" title="Link to this heading">#</a></h1>
+<ul class="simple">
+<li><p><strong>Released:</strong> 2026-12-14</p></li>
+<li><p><strong>Author:</strong> Ronnie Lajaunie</p></li>
+<li><p><strong>Tag:</strong> <code class="docutils literal notranslate"><span class="pre">origen-metal-v1.15.0</span></code></p></li>
+</ul>
+<p>This release adds UltraFLEX flow lines for any IG-XL opcode, part conditions, If blocks, flow sheet calls, and options for writing a program’s flow sheets as hand-written IG-XL test programs do.</p>
+<ul class="simple">
+<li><p>New <code class="docutils literal notranslate"><span class="pre">IGXL.opcode_line(opcode,</span> <span class="pre">parameter=None,</span> <span class="pre">**columns)</span></code> writes a flow line of an IG-XL opcode that the flow API doesn’t otherwise write, e.g. <code class="docutils literal notranslate"><span class="pre">set-error-bin</span></code>, <code class="docutils literal notranslate"><span class="pre">limits-all</span></code>, <code class="docutils literal notranslate"><span class="pre">create-site-var</span></code>, <code class="docutils literal notranslate"><span class="pre">assign-site-var</span></code>, <code class="docutils literal notranslate"><span class="pre">set-device</span></code> with variable bins, <code class="docutils literal notranslate"><span class="pre">nop</span></code> or <code class="docutils literal notranslate"><span class="pre">return</span></code>, its other columns given by name, e.g. <code class="docutils literal notranslate"><span class="pre">bin_fail</span></code> or <code class="docutils literal notranslate"><span class="pre">result</span></code>; the conditions that enclose it gate it as they gate any other line. Rust: <code class="docutils literal notranslate"><span class="pre">flow_api::igxl_opcode_line</span></code>, <code class="docutils literal notranslate"><span class="pre">PGM::IGXLOpcodeLine</span></code>. Contributed by Ronnie Lajaunie in #273.</p></li>
+<li><p>New <code class="docutils literal notranslate"><span class="pre">if_part</span></code> and <code class="docutils literal notranslate"><span class="pre">unless_part</span></code> conditions, as context managers and flow options, write the Gate Part column of UltraFLEX flow lines, e.g. <code class="docutils literal notranslate"><span class="pre">P1,P2</span></code> or <code class="docutils literal notranslate"><span class="pre">!P1</span></code>; V93K SMT7 and SMT8 reject them. Rust: <code class="docutils literal notranslate"><span class="pre">FlowCondition::IfPart</span></code>, <code class="docutils literal notranslate"><span class="pre">FlowCondition::UnlessPart</span></code>. Contributed by Ronnie Lajaunie in #273.</p></li>
+<li><p>UltraFLEX <code class="docutils literal notranslate"><span class="pre">if_expr</span></code> and <code class="docutils literal notranslate"><span class="pre">unless_expr</span></code> conditions are now written as IG-XL If blocks, <code class="docutils literal notranslate"><span class="pre">If</span> <span class="pre">&lt;expression&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">Else</span></code> and <code class="docutils literal notranslate"><span class="pre">EndIf</span></code>; they were previously ignored, their content written ungated. A goto within an If block is an error. Contributed by Ronnie Lajaunie in #273.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">call_external_flow()</span></code> on UltraFLEX now writes a <code class="docutils literal notranslate"><span class="pre">call</span></code> line of the named flow sheet, rather than raising an error; it takes no parameters. Contributed by Ronnie Lajaunie in #273.</p></li>
+<li><p>New <code class="docutils literal notranslate"><span class="pre">set_ultraflex_options()</span></code> flow sheet options: <code class="docutils literal notranslate"><span class="pre">classic_flows</span></code> names the flows written as classic flow tables when the others are Basic ones, <code class="docutils literal notranslate"><span class="pre">classic_flow_table_version=&quot;3.0&quot;</span></code> writes classic flow tables as IG-XL 10 does, with the CT Profile Data columns, and with <code class="docutils literal notranslate"><span class="pre">omit_empty_sheets=True</span></code> a flow has no empty pattern set sheet, nor a classic flow table without tests an empty test instance sheet; the Job List names only the sheets that are written. Their defaults leave the output unchanged. Rust: <code class="docutils literal notranslate"><span class="pre">Config::set_ultraflex_classic_flows</span></code>, <code class="docutils literal notranslate"><span class="pre">Config::set_ultraflex_classic_flow_table_version</span></code>, <code class="docutils literal notranslate"><span class="pre">Config::set_ultraflex_omit_empty_sheets</span></code>. Contributed by Ronnie Lajaunie in #274.</p></li>
+<li><p>Fixed tests that a Basic flow table defines but that no Basic flow’s lines run, e.g. within a resources block, being written nowhere; they are now written to the flow’s test instance sheet. Contributed by Ronnie Lajaunie in #274.</p></li>
+</ul>
+<hr class="docutils" />
 </section>
 <section id="origen-metal-1-14-2">
 <span id="release-origen-metal-1-14-2"></span><h1>Origen Metal 1.14.2<a class="headerlink" href="#origen-metal-1-14-2" title="Link to this heading">#</a></h1>
@@ -847,6 +866,7 @@ Origen Metal release updates.</p>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">Origen Metal Release Notes</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#origen-metal-1-15-0">Origen Metal 1.15.0</a></li>
 <li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#origen-metal-1-14-2">Origen Metal 1.14.2</a></li>
 <li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#origen-metal-1-14-1">Origen Metal 1.14.1</a></li>
 <li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#origen-metal-1-14-0">Origen Metal 1.14.0</a></li>
